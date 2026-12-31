@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI WhatsApp Business Assistant — by Ayesha Qaisar</title>
+<meta name="description" content="AI WhatsApp Business Assistant dashboard by Ayesha Qaisar: auto-reply templates, FAQ builder, chat simulator, order and booking messages, and broadcast builder.">
+<style>
+:root{--navy:#172333;--cream:#F8EDE5;--peach:#E8CFC0;--dusty:#D9B8A5;--ink:#1D2227;--green:#128C7E;--wa:#25D366;--card:#fff;--muted:#6b7280}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--navy),#24344d);color:#fff;padding:34px 20px 28px}
+.wrap{max-width:1180px;margin:auto}.badge{display:inline-block;background:rgba(37,211,102,.18);color:#9ff0bd;border:1px solid rgba(37,211,102,.45);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:14px 0 10px}header p{color:#e8edf5;max-width:820px;line-height:1.6}
+.credit{color:var(--peach);font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;padding:22px 20px}
+.card{background:var(--card);border:1px solid #ead9cc;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(23,35,51,.08)}
+.card h2{margin:0 0 6px;color:var(--navy);font-size:22px}.card p{color:var(--muted);line-height:1.55}
+label{display:block;font-weight:700;font-size:13px;margin:13px 0 6px;color:var(--navy)}
+input,textarea,select{width:100%;padding:12px 13px;border:1px solid #d8c8bb;border-radius:12px;font:inherit;background:#fffdfb}
+textarea{min-height:92px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button,.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.primary{background:var(--green);color:#fff}.dark{background:var(--navy);color:#fff}.soft{background:var(--peach);color:var(--navy)}.danger{background:#fee2e2;color:#991b1b}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.output{background:#f0f7f4;border:1px solid #cde8dc;border-radius:14px;padding:14px;white-space:pre-wrap;line-height:1.55;min-height:74px}
+.chat{background:#e7dfd5;border-radius:18px;padding:14px;min-height:260px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:11px 13px;border-radius:14px;line-height:1.45;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.customer{align-self:flex-start;background:#fff}.assistant{align-self:flex-end;background:#d9fdd3}.small{font-size:12px;color:var(--muted)}
+.template{border:1px solid #ead9cc;border-radius:14px;padding:13px;margin-top:10px;background:#fffaf6}.template b{color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:var(--navy);color:#fff;border-radius:16px;padding:16px}.stat strong{font-size:28px;display:block}.stat span{color:var(--peach);font-size:13px}
+footer{padding:26px 20px 40px;text-align:center;color:var(--muted)}footer a{color:var(--green);font-weight:800}
+@media(max-width:640px){.row,.stats{grid-template-columns:1fr}.grid{padding:16px 12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="badge">Trending • WhatsApp Business • AI Assistant</span>
+<h1>AI WhatsApp Business Assistant</h1>
+<p>Plan smarter customer conversations in one dashboard: business profile, auto-reply templates, FAQ builder, customer chat simulator, order and booking messages, and broadcast campaigns.</p>
+<p class="credit">Built by Ayesha Qaisar — Professional Web Developer, Researcher and Mentor</p>
+</div></header>
+
+<main class="wrap">
+<section class="grid" style="padding-bottom:0">
+<div class="stats" style="grid-column:1/-1">
+<div class="stat"><strong id="statTemplates">0</strong><span>Saved templates</span></div>
+<div class="stat"><strong id="statFaqs">0</strong><span>FAQ replies</span></div>
+<div class="stat"><strong>24/7</strong><span>Customer response plan</span></div>
+</div>
+</section>
+
+<section class="grid">
+<article class="card">
+<h2>1. Business Profile</h2><p>Set the identity used across every generated message.</p>
+<label>Business name</label><input id="bizName" value="Ayesha Tech Studio">
+<label>Business type</label><select id="bizType"><option>Web Development Studio</option><option>Clinic</option><option>Salon</option><option>Academy / Tuition Centre</option><option>Restaurant / Cafe</option><option>Online Store</option><option>Consultant</option></select>
+<div class="row"><div><label>WhatsApp number</label><input id="bizPhone" placeholder="923713581114"></div><div><label>City</label><input id="bizCity" value="Rawalpindi"></div></div>
+<label>Opening hours</label><input id="bizHours" value="Monday to Saturday, 9 AM to 9 PM">
+<div class="actions"><button class="primary" onclick="saveProfile()">Save Profile</button><button class="soft" onclick="previewWelcome()">Preview Welcome</button></div>
+<label>Welcome message</label><div class="output" id="welcomeOut"></div>
+</article>
+
+<article class="card">
+<h2>2. Auto-Reply Templates</h2><p>Create ready replies for price, location, timing, delivery and support.</p>
+<label>Template title</label><input id="tplTitle" placeholder="Price enquiry reply">
+<label>Trigger keyword</label><input id="tplKeyword" placeholder="price">
+<label>Reply message</label><textarea id="tplBody" placeholder="Assalamualaikum! Thank you for contacting us. Please share your requirement and we will send complete details."></textarea>
+<div class="actions"><button class="primary" onclick="addTemplate()">Save Template</button><button class="dark" onclick="loadStarterTemplates()">Load Starter Templates</button></div>
+<div id="templateList"></div>
+</article>
+
+<article class="card">
+<h2>3. FAQ Builder</h2><p>Build question-and-answer replies your assistant can use instantly.</p>
+<label>Customer question</label><input id="faqQ" placeholder="What are your charges?">
+<label>Assistant answer</label><textarea id="faqA" placeholder="Charges depend on your requirement. Share a few details and we will send a clear quotation."></textarea>
+<div class="actions"><button class="primary" onclick="addFaq()">Add FAQ</button><button class="soft" onclick="copyFaqs()">Copy All FAQs</button></div>
+<div id="faqList"></div>
+</article>
+
+<article class="card">
+<h2>4. Customer Chat Simulator</h2><p>Test how the assistant responds before using replies with real customers.</p>
+<div class="chat" id="chatBox">
+<div class="msg customer">Assalamualaikum, I want price details.</div>
+<div class="msg assistant">Wa alaikum assalam! Thank you for contacting us. Please share your requirement and we will guide you with complete details.</div>
+</div>
+<label>Customer message</label><input id="chatInput" placeholder="Type price, timing, location, booking or order...">
+<div class="actions"><button class="primary" onclick="simulateChat()">Send in Simulator</button><button class="soft" onclick="clearChat()">Clear Chat</button></div>
+<p class="small">Demo simulator only. This page does not connect to or claim a live WhatsApp API.</p>
+</article>
+
+<article class="card">
+<h2>5. Order / Booking Message Generator</h2><p>Generate a clean WhatsApp-ready confirmation message.</p>
+<label>Message type</label><select id="msgType"><option>Order Confirmation</option><option>Appointment Booking</option><option>Fee Reminder</option><option>Delivery Update</option><option>Payment Reminder</option></select>
+<div class="row"><div><label>Customer name</label><input id="custName" placeholder="Customer name"></div><div><label>Reference ID</label><input id="refId" placeholder="ORD-1001"></div></div>
+<div class="row"><div><label>Service / item</label><input id="serviceName" placeholder="Business Website"></div><div><label>Amount (PKR)</label><input id="amount" type="number" placeholder="80000"></div></div>
+<label>Date / time</label><input id="dateTime" placeholder="Tomorrow, 11:00 AM">
+<div class="actions"><button class="primary" onclick="generateMessage()">Generate Message</button><button class="dark" onclick="copyText('messageOut')">Copy</button><a class="btn soft" id="waShare" target="_blank" rel="noopener" href="#">Share on WhatsApp</a></div>
+<label>Generated message</label><div class="output" id="messageOut"></div>
+</article>
+
+<article class="card">
+<h2>6. Broadcast Message Builder</h2><p>Create an offer, announcement or reminder for your customer list.</p>
+<label>Campaign title</label><input id="campTitle" placeholder="New Website Offer">
+<label>Audience</label><select id="campAudience"><option>All customers</option><option>Previous clients</option><option>Students and parents</option><option>Clinics and salons</option><option>Restaurants and cafes</option><option>Small businesses</option></select>
+<label>Offer / announcement</label><textarea id="campBody" placeholder="We are offering professional business websites with booking, WhatsApp contact and admin dashboard. Reply YES for details."></textarea>
+<label>Call to action</label><input id="campCta" value="Reply YES to get complete details.">
+<div class="actions"><button class="primary" onclick="generateBroadcast()">Build Broadcast</button><button class="dark" onclick="copyText('broadcastOut')">Copy</button><a class="btn soft" id="broadcastShare" target="_blank" rel="noopener" href="#">Share on WhatsApp</a></div>
+<label>Broadcast message</label><div class="output" id="broadcastOut"></div>
+</article>
+</section>
+</main>
+
+<footer>
+<p><strong>Demo planner:</strong> templates and messages are generated in your browser. Custom full-stack version can include real WhatsApp API integration, team inbox, customer database, payments, reminders and reports.</p>
+<p>Contact: <a href="mailto:aychstx@gmail.com">aychstx@gmail.com</a> • Website: <a href="https://ayeshaqaisar.aychstx.workers.dev">ayeshaqaisar.aychstx.workers.dev</a> • LinkedIn: <a href="https://www.linkedin.com/in/aychstx/">linkedin.com/in/aychstx</a></p>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let templates=JSON.parse(localStorage.getItem('waTemplates')||'[]');
+let faqs=JSON.parse(localStorage.getItem('waFaqs')||'[]');
+
+function profile(){return{name:$('bizName').value.trim()||'Our Business',type:$('bizType').value,phone:$('bizPhone').value.trim(),city:$('bizCity').value.trim(),hours:$('bizHours').value.trim()}}
+function saveProfile(){localStorage.setItem('waProfile',JSON.stringify(profile()));previewWelcome();alert('Business profile saved.')}
+function loadProfile(){const p=JSON.parse(localStorage.getItem('waProfile')||'null');if(!p)return;$('bizName').value=p.name||'';$('bizType').value=p.type||$('bizType').value;$('bizPhone').value=p.phone||'';$('bizCity').value=p.city||'';$('bizHours').value=p.hours||''}
+function previewWelcome(){const p=profile();$('welcomeOut').textContent=`Assalamualaikum! Welcome to ${p.name}, ${p.city}. We are a ${p.type}. Our timings are ${p.hours}. Please choose: 1) Prices 2) Booking 3) Location 4) Talk to our team.`}
+function persist(){localStorage.setItem('waTemplates',JSON.stringify(templates));localStorage.setItem('waFaqs',JSON.stringify(faqs));render()}
+function addTemplate(){const t={title:$('tplTitle').value.trim(),keyword:$('tplKeyword').value.trim().toLowerCase(),body:$('tplBody').value.trim()};if(!t.title||!t.body)return alert('Please add template title and reply.');templates.unshift(t);$('tplTitle').value=$('tplKeyword').value=$('tplBody').value='';persist()}
+function loadStarterTemplates(){const p=profile();templates=[
+{title:'Price Enquiry',keyword:'price',body:`Assalamualaikum! Thank you for contacting ${p.name}. Please share your requirement and we will send complete price details.`},
+{title:'Location',keyword:'location',body:`We are based in ${p.city} and also serve customers online. Please tell us your area so we can guide you better.`},
+{title:'Timings',keyword:'timing',body:`Our opening hours are ${p.hours}. You can leave your message anytime and we will reply as soon as possible.`},
+{title:'Booking',keyword:'booking',body:'To book, please share your name, preferred date, time and service. We will confirm your slot shortly.'},
+{title:'Order',keyword:'order',body:'To place an order, please share the item/service name, quantity and delivery details. We will confirm your order reference.'}
+];persist()}
+function deleteTemplate(i){templates.splice(i,1);persist()}
+function addFaq(){const f={q:$('faqQ').value.trim(),a:$('faqA').value.trim()};if(!f.q||!f.a)return alert('Please add question and answer.');faqs.unshift(f);$('faqQ').value=$('faqA').value='';persist()}
+function deleteFaq(i){faqs.splice(i,1);persist()}
+function render(){
+$('statTemplates').textContent=templates.length;$('statFaqs').textContent=faqs.length;
+$('templateList').innerHTML=templates.map((t,i)=>`<div class="template"><b>${esc(t.title)}</b> <span class="small">keyword: ${esc(t.keyword||'-')}</span><p>${esc(t.body)}</p><div class="actions"><button class="soft" onclick="copyRaw(${i},'template')">Copy</button><button class="danger" onclick="deleteTemplate(${i})">Delete</button></div></div>`).join('')||'<p class="small">No templates saved yet.</p>';
+$('faqList').innerHTML=faqs.map((f,i)=>`<div class="template"><b>Q: ${esc(f.q)}</b><p>A: ${esc(f.a)}</p><div class="actions"><button class="soft" onclick="copyRaw(${i},'faq')">Copy</button><button class="danger" onclick="deleteFaq(${i})">Delete</button></div></div>`).join('')||'<p class="small">No FAQs saved yet.</p>';
+}
+async function copyRaw(i,type){const text=type==='template'?templates[i].body:`Q: ${faqs[i].q}\nA: ${faqs[i].a}`;await navigator.clipboard.writeText(text);alert('Copied.')}
+async function copyText(id){await navigator.clipboard.writeText($(id).textContent);alert('Copied.')}
+async function copyFaqs(){await navigator.clipboard.writeText(faqs.map(f=>`Q: ${f.q}\nA: ${f.a}`).join('\n\n'));alert('FAQs copied.')}
+function assistantReply(text){
+const msg=text.toLowerCase();const p=profile();
+const found=templates.find(t=>t.keyword&&msg.includes(t.keyword));if(found)return found.body;
+const faq=faqs.find(f=>msg.includes(f.q.toLowerCase().split(' ')[0]));if(faq)return faq.a;
+if(msg.includes('price')||msg.includes('charges')||msg.includes('cost'))return `Thank you for contacting ${p.name}. Please share your exact requirement and we will send a clear quotation.`;
+if(msg.includes('book')||msg.includes('appointment'))return 'Sure. Please share your name, service, preferred date and time. We will confirm your booking reference.';
+if(msg.includes('order'))return 'Sure. Please share the item/service, quantity and delivery details. We will confirm your order.';
+if(msg.includes('location')||msg.includes('address'))return `We are based in ${p.city} and serve customers online as well.`;
+if(msg.includes('time')||msg.includes('open'))return `Our timings are ${p.hours}.`;
+return `Thank you for your message. Our team at ${p.name} will reply shortly. For faster help, please share your name and requirement.`;
+}
+function simulateChat(){const text=$('chatInput').value.trim();if(!text)return;const box=$('chatBox');box.insertAdjacentHTML('beforeend',`<div class="msg customer">${esc(text)}</div>`);$('chatInput').value='';setTimeout(()=>{box.insertAdjacentHTML('beforeend',`<div class="msg assistant">${esc(assistantReply(text))}</div>`);box.scrollTop=box.scrollHeight},450)}
+function clearChat(){$('chatBox').innerHTML=''}
+function waLink(text){const phone=profile().phone.replace(/\D/g,'');return phone?`https://wa.me/${phone}?text=${encodeURIComponent(text)}`:`https://wa.me/?text=${encodeURIComponent(text)}`}
+function generateMessage(){const p=profile();const type=$('msgType').value;const name=$('custName').value.trim()||'Customer';const ref=$('refId').value.trim()||'REF-1001';const service=$('serviceName').value.trim()||'Service';const amount=$('amount').value?`PKR ${Number($('amount').value).toLocaleString()}`:'To be confirmed';const when=$('dateTime').value.trim()||'To be confirmed';
+const text=`Assalamualaikum ${name},\n\nYour ${type.toLowerCase()} with ${p.name} is confirmed.\nReference: ${ref}\nService/Item: ${service}\nAmount: ${amount}\nDate/Time: ${when}\n\nPlease reply to this message if you need any change. Thank you for choosing ${p.name}.`;
+$('messageOut').textContent=text;$('waShare').href=waLink(text)}
+function generateBroadcast(){const p=profile();const text=`Assalamualaikum!\n\n${$('campTitle').value.trim()||'Special Announcement'} from ${p.name}.\n\n${$('campBody').value.trim()}\n\n${$('campCta').value.trim()}\n\n- ${p.name}, ${p.city}`;$('broadcastOut').textContent=text;$('broadcastShare').href=waLink(text)}
+loadProfile();previewWelcome();render();generateMessage();generateBroadcast();
+$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')simulateChat()});
+</script>
+</body>
+</html>
